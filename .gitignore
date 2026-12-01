@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+.cache/
+.docs/
+.worktrees/
+vendor/*.tgz
+package-lock.json
+.DS_Store

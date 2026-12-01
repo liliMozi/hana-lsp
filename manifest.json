@@ -1,0 +1,138 @@
+{
+  "id": "hana-lsp",
+  "name": "LSP",
+  "version": "0.1.0",
+  "manifestVersion": 2,
+  "minAppVersion": "1.6.7",
+  "entry": "index.js",
+  "icon": "assets/icon.svg",
+  "description": "Read-only code navigation and diagnostics from local language servers.",
+  "activation": {
+    "mode": "on-demand",
+    "tools": [
+      {
+        "name": "lsp",
+        "description": "Navigate code using a local language server. Locations use 1-based lines and Unicode character columns. Use line and character, or a symbol path such as Foo/bar; add line and occurrence to disambiguate.",
+        "sessionPermission": {
+          "readOnly": true
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "file"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "goToDefinition",
+                "findReferences",
+                "hover",
+                "documentSymbol",
+                "workspaceSymbol",
+                "goToImplementation",
+                "incomingCalls",
+                "outgoingCalls"
+              ]
+            },
+            "file": {
+              "type": "string",
+              "description": "Absolute path or path relative to the session working directory."
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "character": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "symbol": {
+              "type": "string"
+            },
+            "occurrence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "query": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "idleTimeoutMs": 1800000
+  },
+  "capabilities": [
+    "app/diagnostics.provide",
+    "app/process.spawn",
+    "app/tools.expose-to-model",
+    "app/resources.read",
+    "app/ui.clipboard-write"
+  ],
+  "contributes": {
+    "diagnosticsProviders": [
+      {
+        "id": "lsp",
+        "title": "Language servers",
+        "extensions": [
+          ".ts",
+          ".tsx",
+          ".js",
+          ".jsx",
+          ".mjs",
+          ".cjs",
+          ".mts",
+          ".cts",
+          ".py",
+          ".pyi",
+          ".rs",
+          ".go",
+          ".json",
+          ".jsonc",
+          ".css",
+          ".scss",
+          ".less",
+          ".c",
+          ".h",
+          ".cc",
+          ".cpp",
+          ".cxx",
+          ".hpp",
+          ".hh",
+          ".cs",
+          ".java",
+          ".kt",
+          ".kts",
+          ".lua",
+          ".php",
+          ".rb",
+          ".swift"
+        ]
+      }
+    ],
+    "settings": {
+      "title": "LSP",
+      "ui": {
+        "route": "/settings.html"
+      },
+      "schema": {
+        "type": "object",
+        "properties": {
+          "lspServers": {
+            "type": "string",
+            "title": "语言服务配置",
+            "default": "{}"
+          },
+          "remindInstall": {
+            "type": "boolean",
+            "title": "提醒我安装语言服务",
+            "default": true
+          }
+        }
+      }
+    }
+  }
+}
